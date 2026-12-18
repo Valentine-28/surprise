@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surprise 🎁</title>
+<meta name="description" content="Someone made a surprise just for you. Tap to open it!">
+
+<!-- Link preview for WhatsApp, Facebook, Telegram etc. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Surprise Me">
+<meta property="og:title" content="🎁 I have a surprise for you!">
+<meta property="og:description" content="Someone made a surprise just for you. Tap to open it!">
+<meta property="og:image" content="https://makesomeonesmile.netlify.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#8338ec">
+
+<!-- ================= MONETAG PLACEHOLDER 1: HEAD CODE ================= -->
+<!-- Paste your Monetag <meta> verification OR SmartLink script HERE when you get it -->
+<!-- Example: <script src="https://..."></script> -->
+<!-- ================================================================ -->
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:linear-gradient(135deg,#ff006e,#8338ec,#3a86ff);min-height:100vh;color:#fff;display:flex;justify-content:center;padding:20px;overflow-x:hidden}
+.card{background:#fff;color:#222;width:100%;max-width:480px;border-radius:20px;padding:25px;margin:auto;box-shadow:0 20px 50px rgba(0,0,0,.3);position:relative;z-index:2}
+h1{text-align:center;font-size:28px;margin-bottom:5px}
+p.sub{text-align:center;color:#666;margin-bottom:20px}
+label{font-weight:bold;display:block;margin:15px 0 5px}
+input,textarea,select{width:100%;padding:13px;border:2px solid #eee;border-radius:12px;font-size:16px;outline:none}
+select{background:#fff;color:#222}
+input:focus,textarea:focus,select:focus{border-color:#8338ec}
+textarea{min-height:110px;resize:vertical}
+.counter{text-align:right;font-size:12px;color:#999;margin-top:4px}
+button{width:100%;padding:15px;border:none;border-radius:12px;background:linear-gradient(90deg,#ff006e,#8338ec);color:#fff;font-size:18px;font-weight:bold;cursor:pointer;margin-top:20px}
+.linkBox{display:none;background:#f4f4ff;padding:15px;border-radius:12px;margin-top:20px;word-break:break-all}
+.linkBox button{margin-top:12px}
+#linkText{display:block;background:#fff;border:1px dashed #8338ec;border-radius:8px;padding:10px;font-size:14px;user-select:all;-webkit-user-select:all}
+#copyStatus{text-align:center;font-size:13px;margin-top:8px;min-height:16px}
+.small{text-align:center;font-size:13px;color:#888;margin-top:15px}
+#surprisePage{display:none;text-align:center}
+.big{font-size:34px;line-height:1.2;margin:20px 0}
+.msg{font-size:20px;line-height:1.6;background:#fff7ed;padding:20px;border-radius:15px;margin:20px 0;color:#333;white-space:pre-wrap;word-break:break-word}
+.from{margin-top:25px;font-size:18px;color:#555}
+.from b{color:#ff006e;font-size:22px}
+.confetti{font-size:40px}
+.musicBtn{background:linear-gradient(90deg,#06d6a0,#3a86ff)!important}
+.confetti-piece{position:fixed;top:-40px;z-index:1;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(115vh) rotate(720deg)}}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: CREATE -->
+<div class="card" id="createPage">
+  <h1>🎁 Make a Surprise 🎁</h1>
+  <p class="sub">Make someone smile today</p>
+  <label for="occasion">Occasion</label>
+  <select id="occasion"></select>
+  <div id="customBox" style="display:none">
+    <label for="custom">Your Greeting</label>
+    <input id="custom" placeholder="e.g. Happy Anniversary" maxlength="40">
+  </div>
+  <label for="sender">Your Name (Sender)</label>
+  <input id="sender" placeholder="e.g. Alex" maxlength="40">
+  <label for="receiver">Receiver Name</label>
+  <input id="receiver" placeholder="e.g. Maria" maxlength="40">
+  <label for="message">Your Message</label>
+  <textarea id="message" placeholder="" maxlength="500"></textarea>
+  <div class="counter"><span id="charCount">0</span>/500</div>
+  <button onclick="createLink()">✨ Create Surprise Link ✨</button>
+  <div class="linkBox" id="linkBox">
+    <b>Your link is ready! Copy and send on WhatsApp:</b><br><br>
+    <span id="linkText"></span>
+    <button onclick="copyLink()">Copy Link</button>
+    <p id="copyStatus"></p>
+    <button onclick="shareWhatsApp()" style="background:#25D366">Share on WhatsApp</button>
+  </div>
+
+  <!-- ================= MONETAG PLACEHOLDER 2: BANNER ON CREATE PAGE ================= -->
+  <!-- Paste your Monetag Banner / Native Banner code HERE -->
+  <!-- =========================================================================== -->
+
+  <p class="small">Free • No login • No app needed</p>
+</div>
+
+<!-- PAGE 2: VIEW SURPRISE -->
+<div class="card" id="surprisePage">
+  <div class="confetti" id="viewIcons">🎉 🎊 ✨ 🎉 🎊</div>
+  <div class="big"><span id="viewTitle">Happy New Year</span><br><span id="viewReceiver" style="color:#ff006e"></span>! 🎉</div>
+
+  <button class="musicBtn" id="musicBtn" onclick="toggleMusic()">🎵 Tap to Play Music 🎵</button>
+  <p id="musicStatus" style="font-size:13px;color:#888;margin-top:8px">Tap to play celebration music</p>
+
+  <div class="msg" id="viewMessage"></div>
+  <div class="from">From: <br><b id="viewSender"></b></div>
+
+  <!-- ================= MONETAG PLACEHOLDER 3: BANNER ON SURPRISE PAGE ================= -->
+  <!-- This is the MOST IMPORTANT ad - everyone who opens a surprise sees it -->
+  <!-- Paste your Monetag Banner / Native Banner code HERE -->
+  <!-- =========================================================================== -->
+
+  <button onclick="makeYours()">💌 Make Yours For Someone</button>
+  <p class="small">Made with love on Surprise Me</p>
+</div>
+
+<!-- ================= MONETAG PLACEHOLDER 4: POPUNDER / PUSH ================= -->
+<!-- If Monetag gives you Popunder or Push code, paste it HERE, just before </body> -->
+<!-- ======================================================================== -->
+
+<script>
+// ---------- OCCASIONS (add a new line here to add a new occasion) ----------
+const occasions = {
+  newyear:   {label:'🎆 Happy New Year', title:'Happy New Year', icons:'🎉 🎊 ✨ 🎆 🎇', bg:['#ff006e','#8338ec','#3a86ff'], wish:'I wish you a year full of joy...'},
+  birthday:  {label:'🎂 Happy Birthday', title:'Happy Birthday', icons:'🎂 🎈 🎁 🎈 🎂', bg:['#fb5607','#ff006e','#8338ec'], wish:'I wish you a day as special as you are...'},
+  christmas: {label:'🎄 Merry Christmas', title:'Merry Christmas', icons:'🎄 ⭐ 🎅 ❄️ 🎁', bg:['#9d0208','#14532d','#052e16'], wish:'I wish you a warm and peaceful Christmas...'},
+  valentine: {label:'❤️ Valentine\'s Day', title:'Happy Valentine\'s Day', icons:'❤️ 🌹 💕 🌹 ❤️', bg:['#800f2f','#ff4d6d','#ff8fa3'], wish:'You make my heart smile...'},
+  congrats:  {label:'🏆 Congratulations', title:'Congratulations', icons:'🏆 🌟 👏 🌟 🏆', bg:['#023e8a','#0096c7','#06d6a0'], wish:'I am so proud of you...'},
+  thanks:    {label:'🙏 Thank You', title:'Thank You', icons:'🙏 🌻 💛 🌻 🙏', bg:['#b45309','#d97706','#7c3aed'], wish:'Thank you for everything...'},
+  other:     {label:'✏️ Other occasion', title:'A Surprise For You', icons:'🎉 💖 ✨ 💖 🎉', bg:['#ff006e','#8338ec','#3a86ff'], wish:'Write from your heart...'}
+};
+let theme = occasions.newyear;
+function applyTheme(key){
+  theme = occasions[key] || occasions.newyear;
+  document.body.style.background = 'linear-gradient(135deg,'+theme.bg.join(',')+') fixed';
+}
+
+// ---------- CONFETTI (pieces fall on a loop by themselves, created once) ----------
+const colors = ['#ff006e','#ffbe0b','#fb5607','#8338ec','#3a86ff','#06d6a0','#ffffff','#ffd60a'];
+function startConfetti(){
+  for(let i=0;i<70;i++){
+    const el = document.createElement('div');
+    el.className='confetti-piece';
+    if(Math.random() > 0.6){
+      const list = theme.icons.split(' ');
+      el.textContent = list[Math.floor(Math.random()*list.length)];
+      el.style.fontSize = (14+Math.random()*18)+'px';
+    } else {
+      el.style.width = (6+Math.random()*8)+'px';
+      el.style.height = (10+Math.random()*10)+'px';
+      el.style.background = colors[Math.floor(Math.random()*colors.length)];
+      el.style.borderRadius = Math.random()>0.5 ? '50%' : '2px';
+    }
+    el.style.left = Math.random()*100+'vw';
+    el.style.animationDuration = (2.5+Math.random()*3.5)+'s';
+    // negative delay = pieces are already mid-fall, so the screen fills right away
+    el.style.animationDelay = (-Math.random()*6)+'s';
+    el.style.opacity = 0.9;
+    document.body.appendChild(el);
+  }
+}
+
+// ---------- MUSIC (built-in looping celebration tune, no external file needed) ----------
+let audioCtx = null, master = null, isPlaying = false, nextNoteTime = 0, step = 0, timer = null;
+const BEAT = 0.2; // seconds per step
+// melody: frequency per step (0 = rest)
+const C5=523.25,D5=587.33,E5=659.25,F5=698.46,G5=783.99,A5=880,B5=987.77,C6=1046.5,G4=392,A4=440;
+const melody = [
+  C5,E5,G5,E5, C6,0,G5,0,  A5,G5,F5,E5, D5,0,G4,0,
+  D5,F5,A5,F5, B5,0,G5,0,  C6,B5,A5,G5, E5,D5,C5,0,
+  E5,E5,G5,0,  A5,A5,G5,0, F5,F5,E5,0,  D5,E5,F5,G5,
+  C6,G5,E5,G5, A5,F5,D5,B5/2, C5,E5,G5,C6, C6,0,0,0
+];
+// bass note per bar of 8 steps
+const bass = [130.81,174.61,146.83,196,  146.83,196,174.61,130.81];
+
+function tone(freq, start, dur, type, vol){
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(0.0001, start);
+  gain.gain.exponentialRampToValueAtTime(vol, start + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+  osc.connect(gain); gain.connect(master);
+  osc.start(start); osc.stop(start + dur + 0.05);
+}
+function scheduler(){
+  while(nextNoteTime < audioCtx.currentTime + 0.3){
+    const f = melody[step % melody.length];
+    if(f) tone(f, nextNoteTime, BEAT*1.6, 'triangle', 0.22);
+    if(step % 8 === 0) tone(bass[(step/8) % bass.length], nextNoteTime, BEAT*7.5, 'sine', 0.18);
+    if(step % 2 === 0) tone(f ? f*2 : 2093, nextNoteTime, 0.05, 'square', 0.015); // sparkle tick
+    nextNoteTime += BEAT;
+    step++;
+  }
+}
+function startMusic(){
+  if(!audioCtx){
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if(!Ctx){ setMusicUI(false, 'Music is not supported on this browser'); return; }
+    audioCtx = new Ctx();
+    master = audioCtx.createGain();
+    master.gain.value = 0.9;
+    master.connect(audioCtx.destination);
+  }
+  audioCtx.resume().then(()=>{
+    nextNoteTime = audioCtx.currentTime + 0.05;
+    clearInterval(timer);
+    timer = setInterval(scheduler, 50);
+    scheduler();
+    setMusicUI(true);
+  }).catch(()=> setMusicUI(false, 'Could not start music, tap again'));
+}
+function stopMusic(){
+  clearInterval(timer); timer = null;
+  if(audioCtx) audioCtx.suspend();
+  setMusicUI(false);
+}
+function setMusicUI(playing, note){
+  isPlaying = playing;
+  document.getElementById('musicBtn').textContent = playing ? '⏸️ Pause Music' : '🎵 Tap to Play Music 🎵';
+  document.getElementById('musicStatus').textContent = note || (playing ? 'Now playing 🎶' : 'Tap to play celebration music');
+}
+function toggleMusic(){ isPlaying ? stopMusic() : startMusic(); }
+
+// ---------- CREATE + SHARE ----------
+function baseUrl(){ return window.location.href.split(/[?#]/)[0]; }
+// The wish is scrambled and kept after "#", so names and message can't be read in the link.
+function pack(obj){
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  return btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function unpack(code){
+  try{
+    const bin = atob(code.replace(/-/g,'+').replace(/_/g,'/'));
+    return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c=>c.charCodeAt(0))));
+  }catch(e){ return null; }
+}
+function getParams(){
+  if(location.hash.startsWith('#w=')) return unpack(location.hash.slice(3)) || {broken:true};
+  // Old links that were already shared still open
+  const p = new URLSearchParams(window.location.search);
+  return {s:p.get('s'), r:p.get('r'), m:p.get('m'), o:'newyear'};
+}
+const occasionBox = document.getElementById('occasion');
+for(const [key,o] of Object.entries(occasions)) occasionBox.add(new Option(o.label, key));
+function pickOccasion(){
+  applyTheme(occasionBox.value);
+  document.getElementById('customBox').style.display = occasionBox.value==='other' ? 'block' : 'none';
+  document.getElementById('message').placeholder = theme.wish;
+  document.getElementById('linkBox').style.display = 'none';
+}
+occasionBox.addEventListener('change', pickOccasion);
+pickOccasion();
+document.getElementById('message').addEventListener('input', e=>{
+  document.getElementById('charCount').textContent = e.target.value.length;
+});
+function createLink(){
+  const s=document.getElementById('sender').value.trim();
+  const r=document.getElementById('receiver').value.trim();
+  const m=document.getElementById('message').value.trim();
+  const o=occasionBox.value;
+  const t=o==='other' ? document.getElementById('custom').value.trim() : '';
+  if(!s||!r||!m||(o==='other'&&!t)){alert('Please fill all the fields');return;}
+  const link = baseUrl() + '#w=' + pack({s,r,m,o,t});
+  document.getElementById('linkText').textContent = link;
+  document.getElementById('copyStatus').textContent = '';
+  document.getElementById('linkBox').style.display='block';
+  document.getElementById('linkBox').scrollIntoView({behavior:'smooth', block:'center'});
+  window._lastLink = link;
+}
+function showCopyStatus(ok){
+  const el = document.getElementById('copyStatus');
+  el.style.color = ok ? '#06a77d' : '#d00';
+  el.textContent = ok ? '✅ Link copied! Send it now' : 'Could not copy automatically — press and hold the link above to copy it';
+}
+function fallbackCopy(text){
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly','');
+  ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
+  document.body.appendChild(ta);
+  ta.select(); ta.setSelectionRange(0, text.length);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch(e) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+function selectLinkText(){
+  const range = document.createRange();
+  range.selectNodeContents(document.getElementById('linkText'));
+  const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+}
+function copyLink(){
+  const link = window._lastLink;
+  if(!link) return;
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(link).then(()=>showCopyStatus(true)).catch(()=>{
+      const ok = fallbackCopy(link);
+      if(!ok) selectLinkText();
+      showCopyStatus(ok);
+    });
+  } else {
+    const ok = fallbackCopy(link);
+    if(!ok) selectLinkText();
+    showCopyStatus(ok);
+  }
+}
+function shareWhatsApp(){
+  const text = "I have a surprise for you 🎁 Open it: " + window._lastLink;
+  window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
+}
+function makeYours(){
+  stopMusic();
+  window.location.href = baseUrl() + '?new';
+}
+
+// ---------- SHOW SURPRISE ----------
+const data = getParams();
+// Opening another surprise link in the same tab reloads the page
+window.addEventListener('hashchange', ()=>location.reload());
+if(data.broken) alert('This surprise link is incomplete. Ask your friend to send it again.');
+if(data.s && data.r && data.m){
+  applyTheme(data.o);
+  document.getElementById('viewTitle').textContent = data.t || theme.title;
+  document.getElementById('viewIcons').textContent = theme.icons;
+  document.getElementById('createPage').style.display='none';
+  document.getElementById('surprisePage').style.display='block';
+  document.getElementById('viewSender').textContent = data.s;
+  document.getElementById('viewReceiver').textContent = data.r;
+  document.getElementById('viewMessage').textContent = data.m;
+  document.title = "Surprise for " + data.r + " 🎁";
+  startConfetti();
+  // Browsers block sound until the visitor touches the page,
+  // so start the music on their first tap anywhere (except the music button itself).
+  const firstTap = e=>{
+    document.removeEventListener('pointerdown', firstTap);
+    if(e.target.closest && e.target.closest('#musicBtn')) return; // the button handles it
+    if(!isPlaying) startMusic();
+  };
+  document.addEventListener('pointerdown', firstTap);
+}
+</script>
+</body>
+</html>
